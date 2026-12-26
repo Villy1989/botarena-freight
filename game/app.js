@@ -23,7 +23,7 @@ function run(){
  if(page>=2)log=duel(a,b,n);seed=n;openPage(page)
  }catch(e){alert(e.message)}
 }
-function step(n){stop();idx=Math.min(59,Math.max(0,n));draw()}
+function seekFrame(n){stop();idx=Math.min(59,Math.max(0,n));draw()}
 function play(){
  if(timer)stop()
  else{
@@ -49,8 +49,8 @@ function draw(){
  out.innerHTML=`<div class=row><h1>${page?'Duel replay':'Live duel'}</h1><small>Leg 0${f.seat+1} / 02　 Order ${f.order} / 30</small></div>
  <div class=grid>${card(0)}<div class=ticket><small>Delivery ticket • ${f.order}</small><h1>${f.size} units</h1>
  <div class=row>Price ceiling <strong style="color:inherit">${f.limit} pts</strong></div><p class=row>Cost <span>${3*f.size} pts</span></p><hr><h2>${result}</h2></div>${card(1)}</div>
- <footer><button onclick="step(idx-1)">←</button><button class=active onclick="play()">${timer?'Ⅱ Pause':'▶ Play'}</button><button onclick="step(idx+1)">→</button>
- <input aria-label="Timeline" type=range min=0 max=59 value=${idx} onchange="step(+this.value)"><code>${idx+1} / 60</code><button onclick="step(59)">End</button></footer>
+ <footer><button onclick="seekFrame(idx-1)">←</button><button class=active onclick="play()">${timer?'Ⅱ Pause':'▶ Play'}</button><button onclick="seekFrame(idx+1)">→</button>
+ <input aria-label="Timeline" type=range min=0 max=59 value=${idx} onchange="seekFrame(+this.value)"><code>${idx+1} / 60</code><button onclick="seekFrame(59)">End</button></footer>
  ${idx===59?'<h2>'+ (f.scores[0]===f.scores[1]?'Draw':log.names[+(f.scores[1]>f.scores[0])]+' wins the duel')+'</h2>':''}`+
  table('Step|Order|'+a+' bid|'+b+' bid|Award|Score',log.frames.slice(page?0:Math.max(0,idx-2),idx+1).map((r,k)=>[page?k+1:Math.max(0,idx-2)+k+1,r.order,...r.bids.map((v,i)=>(v??'Pass')+' · '+r.reasons[i]),r.winner<0?'—':log.names[r.winner]+' +'+r.gain,r.scores.join(' : ')]).reverse())
 }
@@ -116,4 +116,5 @@ async function restore(file){
  }catch{alert('Invalid log or missing strategy. Load the original bot first.')}
 }
 openPage(0)
+
 

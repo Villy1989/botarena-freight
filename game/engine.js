@@ -9,10 +9,10 @@ function hash(data){
 }
 const bots={
  Sprint:s=>s.cost+1,
- Marge:s=>s.limit-1,
- Taktik:s=>s.cost+Math.ceil(s.size*(s.left>s.capacity?3:1.5)),
+ Marge:s=>Math.max(s.cost+1,s.limit-1),
+ Taktik:s=>Math.min(s.limit,s.cost+Math.ceil(s.size*(s.left>s.capacity?3:1.5))),
  'Zufall-fix':s=>s.cost+1+random(s.seed+7919*s.order)(Math.max(1,s.limit-s.cost)),
- 'Taktik v2':s=>s.cost+Math.ceil(s.size*(s.left>s.capacity?2:1))
+ 'Taktik v2':s=>Math.min(s.limit,s.cost+Math.ceil(s.size*(s.left>s.capacity?2:1)))
 }
 function adjudicate(order,capacity,bid){
  const cost=order.size*3
@@ -48,3 +48,4 @@ function duel(a,b,seed){
  return {...data,hash:hash(data)}
 }
 if(typeof module!=='undefined')module.exports={duel,adjudicate,bots}
+
