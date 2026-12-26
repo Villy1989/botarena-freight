@@ -1,0 +1,24 @@
+*{box-sizing:border-box}body{margin:0;background:#101217;color:#f4f3ec;font:16px system-ui;--lime:#cdff51;--blue:#78caff}
+header,nav,section,.row,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:15px 5%;border-bottom:1px solid #363940;justify-content:space-between}
+strong{font:bold italic 24px Arial;color:var(--lime);letter-spacing:-1px}
+main{width:min(1120px,94%);margin:22px auto}
+button,input,select,textarea{background:#252932;color:white;border:1px solid #414654;padding:10px 15px;border-radius:8px;font:bold 15px Arial;cursor:pointer}
+nav button{background:none;border:0;color:#acb1bf}
+.active,button:hover{background:var(--lime);color:#141717}
+input{width:126px}section{justify-content:space-between;margin-bottom:22px}
+small,label,th{font: bold 13px monospace;color:#acb4c5;letter-spacing:1px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr .92fr 1fr;gap:16px}
+aside,div.panel,footer{padding:22px;background:#1b1e26;border:1px solid #333844;border-radius:18px}
+aside{border-top:4px solid var(--c)}aside b,aside h2{color:var(--c)}
+h1,h2,p{margin:6px 0 15px}h1{font-size:36px;letter-spacing:-1px}h2{font-size:30px}
+b{font:bold 52px Arial;letter-spacing:-2px}.row{justify-content:space-between}
+.ticket{color:#161b21;background:#ffae60;border-radius:16px;padding:22px;text-align:center}
+.ticket small{color:#493321}.ticket h1{font-size:54px}.ticket hr{border:1px dashed #9e632f}
+.bar{background:#383d49;height:12px;margin:10px 0 20px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c)}
+footer{margin:16px 0}footer input{flex:1;accent-color:var(--lime)}
+table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap}
+td,th{padding:12px;border-bottom:1px solid #363b46}.panel{overflow:auto;margin:14px 0}
+em{color:var(--lime);font-style:normal}textarea{width:100%;font:16px monospace;margin:14px 0}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.ticket{grid-row:1}nav{gap:2px}button{padding:9px}section{gap:6px}}
