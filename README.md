@@ -24,3 +24,4 @@ Export the JSON before closing the page. To import a custom match, first reinsta
 ## Run it
 
 Use Node 22.18 or later in the Node 22 series. Run node test.cjs for engine tests and node main.ts to package into /output. Set MAKEFUN_OUTPUT_DIR for another destination. The MIT-licensed dossier library in vendor is from the official make.fun starter kit.
+In Arena and Replay, focus the page background. Space toggles playback, arrows step, Shift + arrows skip ten orders and Home/End jump to either end.

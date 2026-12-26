@@ -23,7 +23,25 @@ function run(){
  if(page>=2)log=duel(a,b,n);seed=n;openPage(page)
  }catch(e){alert(e.message)}
 }
-function seekFrame(n){stop();idx=Math.min(59,Math.max(0,n));draw()}
+function seekFrame(n){
+ stop()
+ idx=Math.min(log.frames.length-1,Math.max(0,n))
+ draw()
+}
+document.addEventListener('keydown',event=>{
+ if(page>1 || event.altKey || event.ctrlKey || event.metaKey)return
+ if(event.target.matches('input,textarea,select,button'))return
+ const jump=event.shiftKey?10:1
+ switch(event.key){
+  case 'ArrowLeft':seekFrame(idx-jump);break
+  case 'ArrowRight':seekFrame(idx+jump);break
+  case 'Home':seekFrame(0);break
+  case 'End':seekFrame(log.frames.length-1);break
+  case ' ':play();break
+  default:return
+ }
+ event.preventDefault()
+})
 function play(){
  if(timer)stop()
  else{
